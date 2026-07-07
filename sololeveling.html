@@ -1,0 +1,1741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solo Leveling Fitness System</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(0, 195, 255, 0.25), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(121, 0, 255, 0.28), transparent 35%),
+    linear-gradient(135deg, #050816, #090d25 45%, #03050d);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.app-bg {
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.auth-box {
+  width: min(430px, 95%);
+  margin: 45px auto;
+  padding: 26px;
+  border-radius: 26px;
+  background: rgba(10, 18, 45, 0.86);
+  border: 1px solid rgba(0, 204, 255, 0.4);
+  box-shadow: 0 0 35px rgba(0, 204, 255, 0.22);
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.logo h1 {
+  font-size: 30px;
+  color: #7ee7ff;
+  text-shadow: 0 0 18px #00d9ff;
+}
+
+.logo p {
+  margin-top: 6px;
+  color: #b9c8ff;
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #a7dfff;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(126, 231, 255, 0.25);
+  outline: none;
+}
+
+.input-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: #8190b8;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #00d9ff, #7b2cff);
+  color: #fff;
+  font-weight: 800;
+  margin-top: 8px;
+  box-shadow: 0 0 18px rgba(0,217,255,.35);
+}
+
+.second-btn {
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: rgba(255,255,255,0.10);
+  color: #dcefff;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.danger-btn {
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: rgba(255, 74, 74, 0.16);
+  color: #ffb6b6;
+  border: 1px solid rgba(255, 90, 90, 0.3);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 14px;
+  color: #b7c8ff;
+  font-size: 14px;
+}
+
+.auth-switch span {
+  color: #7ee7ff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.topbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+  border-radius: 24px;
+  background: rgba(8, 14, 34, 0.78);
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 0 25px rgba(0,217,255,.12);
+}
+
+.topbar h2 {
+  color: #7ee7ff;
+  text-shadow: 0 0 12px rgba(0,217,255,.7);
+}
+
+.user-small {
+  color: #ccd8ff;
+  font-size: 13px;
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 16px auto;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.nav button {
+  min-width: fit-content;
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.08);
+  color: #cfe9ff;
+  border: 1px solid rgba(126, 231, 255, 0.14);
+}
+
+.nav button.active {
+  background: linear-gradient(135deg, #00d9ff, #7b2cff);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(0,217,255,.28);
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: rgba(8, 14, 34, 0.8);
+  border: 1px solid rgba(126, 231, 255, 0.18);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 0 24px rgba(0,0,0,.22);
+}
+
+.col-4 {
+  grid-column: span 4;
+}
+
+.col-6 {
+  grid-column: span 6;
+}
+
+.col-8 {
+  grid-column: span 8;
+}
+
+.col-12 {
+  grid-column: span 12;
+}
+
+.card h3 {
+  color: #7ee7ff;
+  margin-bottom: 12px;
+}
+
+.big-level {
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 24px #00d9ff;
+}
+
+.rank-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(0,217,255,0.14);
+  border: 1px solid rgba(0,217,255,0.35);
+  color: #9eefff;
+  margin-top: 8px;
+}
+
+.xp-bar {
+  height: 18px;
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 10px;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.xp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00eaff, #8e2fff);
+  border-radius: 999px;
+  box-shadow: 0 0 16px #00d9ff;
+  transition: .4s;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  color: #dbe7ff;
+  gap: 12px;
+}
+
+.stat-row span:last-child {
+  color: #7ee7ff;
+  font-weight: 700;
+}
+
+.quest-list {
+  display: grid;
+  gap: 10px;
+}
+
+.quest-item {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.quest-item.done {
+  border: 1px solid rgba(0,255,170,.35);
+  background: rgba(0,255,170,.08);
+}
+
+.quest-item button {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(0,217,255,.18);
+  color: #9eefff;
+  border: 1px solid rgba(0,217,255,.3);
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.exercise-card {
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.exercise-card h4 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.exercise-card p {
+  color: #b9c8ff;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.exercise-card button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #00d9ff, #7b2cff);
+  color: #fff;
+  font-weight: 700;
+}
+
+.chat-box {
+  height: 380px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(0,0,0,.22);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.message {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  line-height: 1.45;
+}
+
+.system-msg {
+  background: rgba(0,217,255,.13);
+  border: 1px solid rgba(0,217,255,.24);
+  color: #dcf8ff;
+}
+
+.user-msg {
+  background: rgba(123,44,255,.16);
+  border: 1px solid rgba(123,44,255,.3);
+  color: #fff;
+  margin-left: 25px;
+}
+
+.chat-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chat-controls input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  color: #fff;
+  outline: none;
+}
+
+.chat-controls button {
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: #00d9ff;
+  color: #00111a;
+  font-weight: 800;
+}
+
+.history-list {
+  max-height: 320px;
+  overflow-y: auto;
+  display: grid;
+  gap: 9px;
+}
+
+.history-item {
+  padding: 11px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+  color: #dce8ff;
+  font-size: 14px;
+}
+
+video {
+  width: 100%;
+  border-radius: 18px;
+  background: #000;
+  margin-top: 10px;
+  max-height: 260px;
+}
+
+.small-note {
+  color: #94a6d9;
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 4, 14, 0.96);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 217, 255, 0.95);
+  color: #00121a;
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  z-index: 50;
+  box-shadow: 0 0 22px rgba(0,217,255,.4);
+}
+
+.level-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.level-popup-box {
+  width: min(380px, 90%);
+  padding: 38px 25px;
+  border-radius: 30px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(0,217,255,.35), transparent 45%),
+    linear-gradient(135deg, rgba(0,217,255,.22), rgba(123,44,255,.38));
+  border: 2px solid rgba(126,231,255,.65);
+  box-shadow: 0 0 55px rgba(0,217,255,.7);
+  animation: levelPop 0.5s ease;
+}
+
+.level-popup-box h1 {
+  font-size: 40px;
+  color: #7ee7ff;
+  text-shadow: 0 0 22px #00d9ff;
+  margin-bottom: 12px;
+}
+
+.level-popup-box h2 {
+  font-size: 54px;
+  color: white;
+  text-shadow: 0 0 28px #8e2fff;
+  margin-bottom: 10px;
+}
+
+.level-popup-box p {
+  font-size: 20px;
+  color: #dff8ff;
+}
+
+@keyframes levelPop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .col-4,
+  .col-6,
+  .col-8,
+  .col-12 {
+    grid-column: span 1;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .big-level {
+    font-size: 44px;
+  }
+
+  .chat-controls {
+    flex-wrap: wrap;
+  }
+
+  .chat-controls input {
+    flex-basis: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app-bg">
+
+  <section id="authPage" class="auth-box">
+    <div class="logo">
+      <h1>⚔️ Fitness System</h1>
+      <p>Solo Leveling-style daily training website</p>
+    </div>
+
+    <div id="loginForm">
+      <div class="input-group">
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="Enter email">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password">
+      </div>
+
+      <button class="main-btn" onclick="login()">Login</button>
+      <p class="auth-switch">No account? <span onclick="showSignup()">Create account</span></p>
+    </div>
+
+    <div id="signupForm" class="hidden">
+      <div class="input-group">
+        <label>Name</label>
+        <input id="signupName" type="text" placeholder="Your name">
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input id="signupEmail" type="email" placeholder="Your email">
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input id="signupPassword" type="password" placeholder="Create password">
+      </div>
+
+      <div class="input-group">
+        <label>Security PIN</label>
+        <input id="signupPin" type="password" maxlength="6" placeholder="4 or 6 digit PIN">
+      </div>
+
+      <div class="input-group">
+        <label>Fitness Goal</label>
+        <select id="signupGoal">
+          <option>Daily Fitness</option>
+          <option>Weight Loss</option>
+          <option>Muscle Gain</option>
+          <option>Running Improvement</option>
+          <option>Gym Training</option>
+        </select>
+      </div>
+
+      <button class="main-btn" onclick="signup()">Create Account</button>
+      <p class="auth-switch">Already have account? <span onclick="showLogin()">Login</span></p>
+    </div>
+  </section>
+
+  <section id="lockPage" class="lock-screen hidden">
+    <div class="auth-box">
+      <div class="logo">
+        <h1>🔒 System Locked</h1>
+        <p>Enter your security PIN</p>
+      </div>
+
+      <div class="input-group">
+        <label>PIN</label>
+        <input id="unlockPin" type="password" maxlength="6" placeholder="Enter PIN">
+      </div>
+
+      <button class="main-btn" onclick="unlockApp()">Unlock</button>
+      <button class="second-btn" style="width:100%; margin-top:10px;" onclick="logout()">Logout</button>
+    </div>
+  </section>
+
+  <main id="mainApp" class="hidden">
+
+    <div class="topbar">
+      <div>
+        <h2>⚔️ Solo Fitness System</h2>
+        <p class="user-small" id="userLine">Welcome, Hunter</p>
+      </div>
+
+      <div>
+        <button class="second-btn" onclick="lockApp()">Lock</button>
+        <button class="danger-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="active" onclick="openTab('home', this)">Home</button>
+      <button onclick="openTab('exercise', this)">Exercise</button>
+      <button onclick="openTab('running', this)">Running</button>
+      <button onclick="openTab('gym', this)">Gym</button>
+      <button onclick="openTab('ai', this)">AI System</button>
+      <button onclick="openTab('proof', this)">Camera Proof</button>
+      <button onclick="openTab('profile', this)">Profile</button>
+    </div>
+
+    <div class="container">
+
+      <section id="home" class="tab-page">
+        <div class="grid">
+
+          <div class="card col-4">
+            <h3>Hunter Status</h3>
+            <div class="big-level" id="levelText">1</div>
+            <span class="rank-badge" id="rankText">E Rank</span>
+
+            <div class="xp-bar">
+              <div class="xp-fill" id="xpFill"></div>
+            </div>
+
+            <p class="small-note" id="xpText">0 / 1000 XP</p>
+
+            <div class="stat-row"><span>Streak</span><span id="streakText">0 days</span></div>
+            <div class="stat-row"><span>Total XP</span><span id="totalXpText">0</span></div>
+            <div class="stat-row"><span>Goal</span><span id="goalText">Daily Fitness</span></div>
+          </div>
+
+          <div class="card col-8">
+            <h3>Today’s Daily Quest</h3>
+            <div id="dailyQuest" class="quest-list"></div>
+
+            <button class="main-btn" onclick="completeDailyQuest()">Complete Daily Quest Bonus</button>
+            <button class="second-btn" style="width:100%; margin-top:10px;" onclick="resetTodayQuest()">Reset Today Quest</button>
+
+            <p class="small-note">Complete all tasks to earn bonus XP. Exercise count increases slowly after every level.</p>
+          </div>
+
+          <div class="card col-6">
+            <h3>Female System Voice</h3>
+            <p id="systemMessage" class="small-note" style="font-size:16px;color:#dff8ff;">
+              Daily quest has arrived. Your body will grow stronger through discipline.
+            </p>
+
+            <button class="main-btn" onclick="speakSystemStatus()">Speak Status</button>
+            <button class="second-btn" style="width:100%; margin-top:10px;" onclick="testFemaleVoice()">Test Female Voice</button>
+
+            <p class="small-note">The app will choose the best female-style voice available on your browser or phone.</p>
+          </div>
+
+          <div class="card col-6">
+            <h3>Achievements</h3>
+            <div id="achievementsList" class="history-list"></div>
+          </div>
+
+          <div class="card col-12">
+            <h3>Activity History</h3>
+            <div id="historyList" class="history-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="exercise" class="tab-page hidden">
+        <div class="card">
+          <h3>Exercise Training</h3>
+          <p class="small-note">Press complete when you finish an exercise. XP will be added and saved.</p>
+          <div id="exerciseGrid" class="exercise-grid"></div>
+        </div>
+      </section>
+
+      <section id="running" class="tab-page hidden">
+        <div class="grid">
+
+          <div class="card col-6">
+            <h3>Running Tracker</h3>
+            <div class="stat-row"><span>Target</span><span id="runTargetText">500 m</span></div>
+            <div class="stat-row"><span>Status</span><span id="runStatus">Not started</span></div>
+            <div class="stat-row"><span>Time</span><span id="runTime">0 sec</span></div>
+            <div class="stat-row"><span>Distance</span><span id="runDistance">0 m</span></div>
+
+            <button class="main-btn" onclick="startRun()">Start Run</button>
+            <button class="second-btn" style="width:100%; margin-top:10px;" onclick="stopRun()">Stop Run & Add XP</button>
+
+            <p class="small-note">GPS works best on mobile with location permission. On normal file open, GPS may be limited.</p>
+          </div>
+
+          <div class="card col-6">
+            <h3>Manual Running Entry</h3>
+            <div class="input-group">
+              <label>Distance in meters</label>
+              <input id="manualRunMeters" type="number" placeholder="Example: 500">
+            </div>
+            <button class="main-btn" onclick="addManualRun()">Save Running</button>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="gym" class="tab-page hidden">
+        <div class="grid">
+
+          <div class="card col-6">
+            <h3>Add Gym Workout</h3>
+
+            <div class="input-group">
+              <label>Exercise Name</label>
+              <input id="gymName" placeholder="Bench press, curl, leg press">
+            </div>
+
+            <div class="input-group">
+              <label>Muscle Group</label>
+              <select id="gymMuscle">
+                <option>Chest</option>
+                <option>Back</option>
+                <option>Shoulder</option>
+                <option>Biceps</option>
+                <option>Triceps</option>
+                <option>Legs</option>
+                <option>Abs</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Sets</label>
+              <input id="gymSets" type="number" placeholder="3">
+            </div>
+
+            <div class="input-group">
+              <label>Reps</label>
+              <input id="gymReps" type="number" placeholder="10">
+            </div>
+
+            <div class="input-group">
+              <label>Weight kg</label>
+              <input id="gymWeight" type="number" placeholder="20">
+            </div>
+
+            <button class="main-btn" onclick="saveGym()">Save Gym Workout</button>
+          </div>
+
+          <div class="card col-6">
+            <h3>Gym Records</h3>
+            <div id="gymHistory" class="history-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="ai" class="tab-page hidden">
+        <div class="card">
+          <h3>AI System Trainer</h3>
+          <div id="chatBox" class="chat-box"></div>
+
+          <div class="chat-controls">
+            <input id="chatInput" placeholder="Talk to the System...">
+            <button onclick="sendChat()">Send</button>
+            <button onclick="startVoiceInput()">🎤</button>
+          </div>
+
+          <p class="small-note">
+            Try: “status”, “quest”, “motivate me”, “penalty”, “level”, “help”.
+          </p>
+        </div>
+      </section>
+
+      <section id="proof" class="tab-page hidden">
+        <div class="card">
+          <h3>Camera Proof</h3>
+          <p class="small-note">This opens your camera for proof. Automatic AI rep counting is not included in this simple website.</p>
+
+          <button class="main-btn" onclick="startCamera()">Start Camera</button>
+          <button class="second-btn" style="width:100%; margin-top:10px;" onclick="stopCamera()">Stop Camera</button>
+
+          <video id="cameraVideo" autoplay playsinline muted></video>
+        </div>
+      </section>
+
+      <section id="profile" class="tab-page hidden">
+        <div class="grid">
+
+          <div class="card col-6">
+            <h3>Profile</h3>
+            <div class="stat-row"><span>Name</span><span id="profileName"></span></div>
+            <div class="stat-row"><span>Email</span><span id="profileEmail"></span></div>
+            <div class="stat-row"><span>Goal</span><span id="profileGoal"></span></div>
+            <div class="stat-row"><span>Level</span><span id="profileLevel"></span></div>
+            <div class="stat-row"><span>Rank</span><span id="profileRank"></span></div>
+          </div>
+
+          <div class="card col-6">
+            <h3>Security</h3>
+
+            <div class="input-group">
+              <label>New Password</label>
+              <input id="newPassword" type="password" placeholder="New password">
+            </div>
+
+            <button class="main-btn" onclick="changePassword()">Change Password</button>
+
+            <div class="input-group" style="margin-top:16px;">
+              <label>New PIN</label>
+              <input id="newPin" type="password" maxlength="6" placeholder="New PIN">
+            </div>
+
+            <button class="main-btn" onclick="changePin()">Change PIN</button>
+
+            <button class="danger-btn" style="width:100%; margin-top:16px;" onclick="deleteAccount()">Delete Account</button>
+            <button class="danger-btn" style="width:100%; margin-top:10px;" onclick="resetProgress()">Reset Progress</button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<div id="levelPopup" class="level-popup hidden">
+  <div class="level-popup-box">
+    <h1>LEVEL UP!</h1>
+    <h2 id="newLevelText">Level 2</h2>
+    <p id="newRankText">E Rank</p>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "soloFitnessSystemUser";
+const SESSION_KEY = "soloFitnessSystemSession";
+
+let user = null;
+let cameraStream = null;
+let runTimer = null;
+let runSeconds = 0;
+let runDistanceMeters = 0;
+let watchId = null;
+let lastPosition = null;
+let selectedFemaleVoice = null;
+
+const baseQuest = {
+  pushups: 5,
+  situps: 5,
+  squats: 10,
+  pullups: 1,
+  running: 500,
+  plank: 20
+};
+
+const increase = {
+  pushups: 2,
+  situps: 2,
+  squats: 3,
+  pullups: 1,
+  running: 100,
+  plank: 5
+};
+
+const exerciseXp = {
+  pushups: 100,
+  situps: 50,
+  squats: 80,
+  pullups: 100,
+  running: 150,
+  plank: 70
+};
+
+const exerciseNames = {
+  pushups: "Push-ups",
+  situps: "Sit-ups",
+  squats: "Squats",
+  pullups: "Pull-ups",
+  running: "Running",
+  plank: "Plank"
+};
+
+window.onload = () => {
+  loadFemaleVoice();
+
+  const saved = localStorage.getItem(STORAGE_KEY);
+  const session = localStorage.getItem(SESSION_KEY);
+
+  if (saved && session === "loggedIn") {
+    user = JSON.parse(saved);
+    showApp();
+  } else if (saved) {
+    document.getElementById("authPage").classList.add("hidden");
+    document.getElementById("lockPage").classList.remove("hidden");
+  }
+};
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
+}
+
+function loadFemaleVoice() {
+  if (!("speechSynthesis" in window)) return;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  selectedFemaleVoice =
+    voices.find(v => v.name.toLowerCase().includes("female")) ||
+    voices.find(v => v.name.toLowerCase().includes("woman")) ||
+    voices.find(v => v.name.toLowerCase().includes("girl")) ||
+    voices.find(v => v.name.toLowerCase().includes("zira")) ||
+    voices.find(v => v.name.toLowerCase().includes("samantha")) ||
+    voices.find(v => v.name.toLowerCase().includes("victoria")) ||
+    voices.find(v => v.name.toLowerCase().includes("karen")) ||
+    voices.find(v => v.name.toLowerCase().includes("moira")) ||
+    voices.find(v => v.name.toLowerCase().includes("tessa")) ||
+    voices.find(v => v.name.toLowerCase().includes("google uk english female")) ||
+    voices.find(v => v.name.toLowerCase().includes("google us english")) ||
+    voices.find(v => v.lang === "en-IN") ||
+    voices.find(v => v.lang.startsWith("en"));
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  loadFemaleVoice();
+
+  const utter = new SpeechSynthesisUtterance(text);
+
+  if (selectedFemaleVoice) {
+    utter.voice = selectedFemaleVoice;
+  }
+
+  utter.lang = selectedFemaleVoice ? selectedFemaleVoice.lang : "en-IN";
+  utter.rate = 0.95;
+  utter.pitch = 1.25;
+  utter.volume = 1;
+
+  window.speechSynthesis.speak(utter);
+}
+
+function testFemaleVoice() {
+  speak("Hello Hunter. I am your female System Trainer. Your daily quest has started.");
+}
+
+function showSignup() {
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("signupForm").classList.remove("hidden");
+}
+
+function showLogin() {
+  document.getElementById("signupForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+}
+
+function signup() {
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value.trim();
+  const pin = document.getElementById("signupPin").value.trim();
+  const goal = document.getElementById("signupGoal").value;
+
+  if (!name || !email || !password || !pin) {
+    toast("Fill all details");
+    return;
+  }
+
+  user = {
+    name,
+    email,
+    password,
+    pin,
+    goal,
+    level: 1,
+    xp: 0,
+    totalXp: 0,
+    streak: 0,
+    completedToday: {},
+    achievements: [],
+    history: [],
+    gym: [],
+    createdAt: new Date().toLocaleString()
+  };
+
+  saveUser();
+  localStorage.setItem(SESSION_KEY, "loggedIn");
+  showApp();
+  systemSay("Account created. Welcome, Hunter. Your daily quest begins now.");
+}
+
+function login() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if (!saved) {
+    toast("No account found. Create account first.");
+    return;
+  }
+
+  const savedUser = JSON.parse(saved);
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+
+  if (email === savedUser.email && password === savedUser.password) {
+    user = savedUser;
+    localStorage.setItem(SESSION_KEY, "loggedIn");
+    showApp();
+    systemSay("Login successful. Welcome back, Hunter.");
+  } else {
+    toast("Wrong email or password");
+  }
+}
+
+function unlockApp() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if (!saved) return;
+
+  const savedUser = JSON.parse(saved);
+  const pin = document.getElementById("unlockPin").value.trim();
+
+  if (pin === savedUser.pin) {
+    user = savedUser;
+    localStorage.setItem(SESSION_KEY, "loggedIn");
+    document.getElementById("lockPage").classList.add("hidden");
+    showApp();
+  } else {
+    toast("Wrong PIN");
+  }
+}
+
+function lockApp() {
+  localStorage.removeItem(SESSION_KEY);
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("lockPage").classList.remove("hidden");
+}
+
+function logout() {
+  localStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+
+function deleteAccount() {
+  if (!confirm("Delete your account permanently?")) return;
+
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+
+function showApp() {
+  document.getElementById("authPage").classList.add("hidden");
+  document.getElementById("lockPage").classList.add("hidden");
+  document.getElementById("mainApp").classList.remove("hidden");
+
+  addSystemMessage("SYSTEM: Daily quest has arrived. Complete your training and gain XP.");
+  renderAll();
+}
+
+function saveUser() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+}
+
+function openTab(tabId, btn) {
+  document.querySelectorAll(".tab-page").forEach(page => page.classList.add("hidden"));
+  document.getElementById(tabId).classList.remove("hidden");
+
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  renderAll();
+}
+
+function xpNeeded(level) {
+  return 1000 + (level - 1) * 500;
+}
+
+function getRank(level) {
+  if (level >= 100) return "National Level Hunter";
+  if (level >= 76) return "S Rank";
+  if (level >= 51) return "A Rank";
+  if (level >= 36) return "B Rank";
+  if (level >= 21) return "C Rank";
+  if (level >= 11) return "D Rank";
+  return "E Rank";
+}
+
+function getQuest(level = user.level) {
+  return {
+    pushups: baseQuest.pushups + (level - 1) * increase.pushups,
+    situps: baseQuest.situps + (level - 1) * increase.situps,
+    squats: baseQuest.squats + (level - 1) * increase.squats,
+    pullups: baseQuest.pullups + (level - 1) * increase.pullups,
+    running: baseQuest.running + (level - 1) * increase.running,
+    plank: baseQuest.plank + (level - 1) * increase.plank
+  };
+}
+
+function addXp(amount, reason) {
+  user.xp += amount;
+  user.totalXp += amount;
+
+  addHistory(`+${amount} XP — ${reason}`);
+
+  let leveled = false;
+  let newLevel = user.level;
+
+  while (user.xp >= xpNeeded(user.level)) {
+    user.xp -= xpNeeded(user.level);
+    user.level += 1;
+    newLevel = user.level;
+    leveled = true;
+
+    unlockAchievement(`Level ${user.level} Reached`);
+  }
+
+  if (leveled) {
+    const msg = `LEVEL UP! You are now Level ${newLevel}. Your quest difficulty has increased.`;
+
+    document.getElementById("systemMessage").textContent = msg;
+    addSystemMessage("SYSTEM: " + msg);
+    showLevelUpPopup(newLevel);
+  }
+
+  saveUser();
+  renderAll();
+}
+
+function showLevelUpPopup(level) {
+  const popup = document.getElementById("levelPopup");
+  const levelText = document.getElementById("newLevelText");
+  const rankText = document.getElementById("newRankText");
+
+  levelText.textContent = "Level " + level;
+  rankText.textContent = getRank(level);
+
+  popup.classList.remove("hidden");
+
+  speak("Level up! You are now Level " + level + ". Rank " + getRank(level));
+
+  setTimeout(() => {
+    popup.classList.add("hidden");
+  }, 3500);
+}
+
+function completeExercise(type) {
+  if (user.completedToday[type]) {
+    toast("Already completed today");
+    return;
+  }
+
+  user.completedToday[type] = true;
+  addXp(exerciseXp[type], `${exerciseNames[type]} completed`);
+  unlockAchievement("First Workout Completed");
+
+  if (type === "running") {
+    unlockAchievement("First Run Completed");
+  }
+
+  systemSay(`${exerciseNames[type]} completed. XP gained.`);
+  renderAll();
+}
+
+function completeDailyQuest() {
+  const questKeys = Object.keys(getQuest());
+  const allDone = questKeys.every(k => user.completedToday[k]);
+
+  if (!allDone) {
+    systemSay("Daily quest is not complete. Finish all tasks before claiming the bonus.");
+    toast("Complete all daily tasks first");
+    return;
+  }
+
+  if (user.completedToday.dailyBonus) {
+    toast("Daily bonus already claimed");
+    return;
+  }
+
+  user.completedToday.dailyBonus = true;
+  user.streak += 1;
+
+  addXp(500, "Daily Quest Complete Bonus");
+
+  if (user.streak >= 3) unlockAchievement("3 Days Streak");
+  if (user.streak >= 7) unlockAchievement("7 Days Streak");
+  if (user.streak >= 30) unlockAchievement("30 Days Streak");
+
+  systemSay("Daily quest complete. You survived today's training, Hunter.");
+  saveUser();
+  renderAll();
+}
+
+function resetTodayQuest() {
+  user.completedToday = {};
+  saveUser();
+  renderAll();
+  toast("Today quest reset");
+}
+
+function renderAll() {
+  if (!user) return;
+
+  const needed = xpNeeded(user.level);
+  const percent = Math.min(100, Math.round((user.xp / needed) * 100));
+  const rank = getRank(user.level);
+
+  document.getElementById("userLine").textContent = `Welcome, ${user.name}`;
+  document.getElementById("levelText").textContent = user.level;
+  document.getElementById("rankText").textContent = rank;
+  document.getElementById("xpFill").style.width = percent + "%";
+  document.getElementById("xpText").textContent = `${user.xp} / ${needed} XP`;
+  document.getElementById("streakText").textContent = `${user.streak} days`;
+  document.getElementById("totalXpText").textContent = user.totalXp;
+  document.getElementById("goalText").textContent = user.goal;
+
+  renderDailyQuest();
+  renderExerciseGrid();
+  renderAchievements();
+  renderHistory();
+  renderGymHistory();
+  renderProfile();
+
+  const quest = getQuest();
+  document.getElementById("runTargetText").textContent = formatMeters(quest.running);
+}
+
+function renderDailyQuest() {
+  const quest = getQuest();
+  const box = document.getElementById("dailyQuest");
+  box.innerHTML = "";
+
+  Object.keys(quest).forEach(key => {
+    const item = document.createElement("div");
+    item.className = "quest-item" + (user.completedToday[key] ? " done" : "");
+
+    let target = quest[key];
+
+    if (key === "running") target = formatMeters(target);
+    if (key === "plank") target = target + " sec";
+
+    item.innerHTML = `
+      <div>
+        <b>${exerciseNames[key]}</b>
+        <p class="small-note">${target}</p>
+      </div>
+      <button onclick="completeExercise('${key}')">
+        ${user.completedToday[key] ? "Done" : "Complete"}
+      </button>
+    `;
+
+    box.appendChild(item);
+  });
+}
+
+function renderExerciseGrid() {
+  const quest = getQuest();
+  const box = document.getElementById("exerciseGrid");
+  box.innerHTML = "";
+
+  Object.keys(quest).forEach(key => {
+    const card = document.createElement("div");
+    card.className = "exercise-card";
+
+    let target = quest[key];
+
+    if (key === "running") target = formatMeters(target);
+    if (key === "plank") target = target + " sec";
+
+    card.innerHTML = `
+      <h4>${exerciseNames[key]}</h4>
+      <p>Target: ${target}</p>
+      <p>Reward: ${exerciseXp[key]} XP</p>
+      <button onclick="completeExercise('${key}')">
+        ${user.completedToday[key] ? "Completed" : "Complete Exercise"}
+      </button>
+    `;
+
+    box.appendChild(card);
+  });
+}
+
+function renderAchievements() {
+  const box = document.getElementById("achievementsList");
+  box.innerHTML = "";
+
+  if (user.achievements.length === 0) {
+    box.innerHTML = `<div class="history-item">No achievements yet.</div>`;
+    return;
+  }
+
+  user.achievements.slice().reverse().forEach(a => {
+    const div = document.createElement("div");
+    div.className = "history-item";
+    div.textContent = "🏆 " + a;
+    box.appendChild(div);
+  });
+}
+
+function renderHistory() {
+  const box = document.getElementById("historyList");
+  box.innerHTML = "";
+
+  if (user.history.length === 0) {
+    box.innerHTML = `<div class="history-item">No activity yet.</div>`;
+    return;
+  }
+
+  user.history.slice().reverse().forEach(h => {
+    const div = document.createElement("div");
+    div.className = "history-item";
+    div.textContent = h;
+    box.appendChild(div);
+  });
+}
+
+function renderGymHistory() {
+  const box = document.getElementById("gymHistory");
+  box.innerHTML = "";
+
+  if (user.gym.length === 0) {
+    box.innerHTML = `<div class="history-item">No gym records yet.</div>`;
+    return;
+  }
+
+  user.gym.slice().reverse().forEach(g => {
+    const div = document.createElement("div");
+    div.className = "history-item";
+    div.innerHTML = `<b>${g.name}</b><br>${g.muscle} • ${g.sets} sets × ${g.reps} reps • ${g.weight} kg<br>${g.date}`;
+    box.appendChild(div);
+  });
+}
+
+function renderProfile() {
+  document.getElementById("profileName").textContent = user.name;
+  document.getElementById("profileEmail").textContent = user.email;
+  document.getElementById("profileGoal").textContent = user.goal;
+  document.getElementById("profileLevel").textContent = user.level;
+  document.getElementById("profileRank").textContent = getRank(user.level);
+}
+
+function saveGym() {
+  const name = document.getElementById("gymName").value.trim();
+  const muscle = document.getElementById("gymMuscle").value;
+  const sets = Number(document.getElementById("gymSets").value || 0);
+  const reps = Number(document.getElementById("gymReps").value || 0);
+  const weight = Number(document.getElementById("gymWeight").value || 0);
+
+  if (!name || !sets || !reps) {
+    toast("Enter gym details");
+    return;
+  }
+
+  user.gym.push({
+    name,
+    muscle,
+    sets,
+    reps,
+    weight,
+    date: new Date().toLocaleString()
+  });
+
+  addXp(300, "Gym Workout");
+  unlockAchievement("Gym Workout Completed");
+
+  document.getElementById("gymName").value = "";
+  document.getElementById("gymSets").value = "";
+  document.getElementById("gymReps").value = "";
+  document.getElementById("gymWeight").value = "";
+
+  saveUser();
+  renderAll();
+  systemSay("Gym workout recorded. Strength has increased.");
+}
+
+function addHistory(text) {
+  user.history.push(`${new Date().toLocaleString()} — ${text}`);
+
+  if (user.history.length > 80) {
+    user.history.shift();
+  }
+}
+
+function unlockAchievement(name) {
+  if (!user.achievements.includes(name)) {
+    user.achievements.push(name);
+    addHistory(`Achievement unlocked: ${name}`);
+  }
+}
+
+function startRun() {
+  if (runTimer) return;
+
+  runSeconds = 0;
+  runDistanceMeters = 0;
+  lastPosition = null;
+
+  document.getElementById("runStatus").textContent = "Running...";
+  document.getElementById("runTime").textContent = "0 sec";
+  document.getElementById("runDistance").textContent = "0 m";
+
+  runTimer = setInterval(() => {
+    runSeconds++;
+    document.getElementById("runTime").textContent = runSeconds + " sec";
+  }, 1000);
+
+  if (navigator.geolocation) {
+    watchId = navigator.geolocation.watchPosition(pos => {
+      const current = {
+        lat: pos.coords.latitude,
+        lon: pos.coords.longitude
+      };
+
+      if (lastPosition) {
+        runDistanceMeters += calculateDistance(
+          lastPosition.lat,
+          lastPosition.lon,
+          current.lat,
+          current.lon
+        );
+      }
+
+      lastPosition = current;
+      document.getElementById("runDistance").textContent = Math.round(runDistanceMeters) + " m";
+    }, () => {
+      toast("GPS permission denied");
+    }, {
+      enableHighAccuracy: true
+    });
+  }
+
+  systemSay("Running started. Keep moving, Hunter.");
+}
+
+function stopRun() {
+  if (runTimer) {
+    clearInterval(runTimer);
+    runTimer = null;
+  }
+
+  if (watchId !== null && navigator.geolocation) {
+    navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+  }
+
+  document.getElementById("runStatus").textContent = "Stopped";
+
+  const meters = Math.round(runDistanceMeters);
+
+  if (meters > 0) {
+    const xp = Math.max(50, Math.floor(meters / 500) * 150);
+    addXp(xp, `GPS Running ${meters} meters`);
+
+    if (meters >= getQuest().running) {
+      user.completedToday.running = true;
+    }
+
+    saveUser();
+    renderAll();
+  } else {
+    toast("No GPS distance recorded. Use manual entry if needed.");
+  }
+}
+
+function addManualRun() {
+  const meters = Number(document.getElementById("manualRunMeters").value || 0);
+
+  if (meters <= 0) {
+    toast("Enter distance");
+    return;
+  }
+
+  const xp = Math.max(50, Math.floor(meters / 500) * 150);
+  addXp(xp, `Manual Running ${meters} meters`);
+
+  if (meters >= getQuest().running) {
+    user.completedToday.running = true;
+  }
+
+  document.getElementById("manualRunMeters").value = "";
+  saveUser();
+  renderAll();
+}
+
+function calculateDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const p1 = lat1 * Math.PI / 180;
+  const p2 = lat2 * Math.PI / 180;
+  const dp = (lat2 - lat1) * Math.PI / 180;
+  const dl = (lon2 - lon1) * Math.PI / 180;
+
+  const a =
+    Math.sin(dp / 2) * Math.sin(dp / 2) +
+    Math.cos(p1) * Math.cos(p2) *
+    Math.sin(dl / 2) * Math.sin(dl / 2);
+
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function startCamera() {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: false
+    });
+
+    document.getElementById("cameraVideo").srcObject = cameraStream;
+    systemSay("Camera proof started.");
+  } catch (e) {
+    toast("Camera permission denied or not supported");
+  }
+}
+
+function stopCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  document.getElementById("cameraVideo").srcObject = null;
+}
+
+function addSystemMessage(text) {
+  const chat = document.getElementById("chatBox");
+
+  if (!chat) return;
+
+  const div = document.createElement("div");
+  div.className = "message system-msg";
+  div.textContent = text;
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addUserMessage(text) {
+  const chat = document.getElementById("chatBox");
+
+  const div = document.createElement("div");
+  div.className = "message user-msg";
+  div.textContent = text;
+
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendChat() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addUserMessage(text);
+  input.value = "";
+
+  const reply = getSystemReply(text);
+
+  addSystemMessage("SYSTEM: " + reply);
+  speak(reply);
+}
+
+function getSystemReply(text) {
+  const msg = text.toLowerCase();
+  const quest = getQuest();
+
+  if (msg.includes("status") || msg.includes("level")) {
+    return `You are Level ${user.level}, ${getRank(user.level)}. XP: ${user.xp}/${xpNeeded(user.level)}. Streak: ${user.streak} days.`;
+  }
+
+  if (msg.includes("quest") || msg.includes("daily")) {
+    return `Today's quest: ${quest.pushups} push-ups, ${quest.situps} sit-ups, ${quest.squats} squats, ${quest.pullups} pull-ups, ${formatMeters(quest.running)} running, and ${quest.plank} seconds plank.`;
+  }
+
+  if (msg.includes("motivate") || msg.includes("motivation")) {
+    return "Weakness disappears through repeated action. Stand up, complete the quest, and earn your next level.";
+  }
+
+  if (msg.includes("penalty")) {
+    return "Penalty quest activated. Complete 5 extra push-ups, 5 extra sit-ups, 10 extra squats, and 200 meters extra running.";
+  }
+
+  if (msg.includes("gym")) {
+    return "Record your gym exercise with sets, reps, and weight. A completed gym session gives 300 XP.";
+  }
+
+  if (msg.includes("run")) {
+    return `Your running target is ${formatMeters(quest.running)}. Use GPS tracking or manual entry after finishing.`;
+  }
+
+  if (msg.includes("help")) {
+    return "You can ask me about status, quest, motivation, penalty, running, gym, level, or progress.";
+  }
+
+  return "Command received. Complete your training step by step. The System is watching your progress.";
+}
+
+function systemSay(text) {
+  document.getElementById("systemMessage").textContent = text;
+  addSystemMessage("SYSTEM: " + text);
+  speak(text);
+}
+
+function speakSystemStatus() {
+  const quest = getQuest();
+
+  const text = `Hunter ${user.name}. You are Level ${user.level}, ${getRank(user.level)}. Today's quest is ${quest.pushups} push-ups, ${quest.situps} sit-ups, ${quest.squats} squats, ${quest.pullups} pull-ups, ${formatMeters(quest.running)} running, and ${quest.plank} seconds plank.`;
+
+  systemSay(text);
+}
+
+function startVoiceInput() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    toast("Voice input not supported in this browser");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.start();
+
+  recognition.onresult = e => {
+    const text = e.results[0][0].transcript;
+    document.getElementById("chatInput").value = text;
+    sendChat();
+  };
+
+  recognition.onerror = () => {
+    toast("Voice input error");
+  };
+}
+
+function changePassword() {
+  const pass = document.getElementById("newPassword").value.trim();
+
+  if (!pass) {
+    toast("Enter new password");
+    return;
+  }
+
+  user.password = pass;
+  saveUser();
+
+  document.getElementById("newPassword").value = "";
+  toast("Password changed");
+}
+
+function changePin() {
+  const pin = document.getElementById("newPin").value.trim();
+
+  if (!pin) {
+    toast("Enter new PIN");
+    return;
+  }
+
+  user.pin = pin;
+  saveUser();
+
+  document.getElementById("newPin").value = "";
+  toast("PIN changed");
+}
+
+function resetProgress() {
+  if (!confirm("Reset level, XP, history, gym, and achievements?")) return;
+
+  user.level = 1;
+  user.xp = 0;
+  user.totalXp = 0;
+  user.streak = 0;
+  user.completedToday = {};
+  user.achievements = [];
+  user.history = [];
+  user.gym = [];
+
+  saveUser();
+  renderAll();
+  toast("Progress reset");
+}
+
+function formatMeters(meters) {
+  if (meters >= 1000) {
+    return (meters / 1000).toFixed(1).replace(".0", "") + " km";
+  }
+
+  return meters + " m";
+}
+
+function toast(text) {
+  const el = document.getElementById("toast");
+
+  el.textContent = text;
+  el.classList.remove("hidden");
+
+  setTimeout(() => {
+    el.classList.add("hidden");
+  }, 2200);
+}
+</script>
+</body>
+</html>
+
